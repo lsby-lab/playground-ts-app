@@ -1,6 +1,6 @@
 # 纯前端网站发布
 
-网站可以发布到阿里云 OSS、GitHub Pages，或同时发布到两个平台。运行常用命令 `npm run release:all` 选择新版本，工具通过 bumpp 更新版本号，完成单元测试和构建，再提交、创建版本标签并推送当前版本。标签推送触发网站 CI，普通提交和 PR 只运行检查。
+网站可以发布到阿里云 OSS、GitHub Pages，或同时发布到两个平台。运行常用命令 `npm run release:all` 选择新版本，工具通过 bumpp 更新版本号，完成单元测试和构建，再提交、创建版本标签并推送当前版本。标签推送触发统一发布 CI（先检查再发布），普通提交和 PR 不触发。
 
 日常手动发布可运行 `npm run task`，在任务菜单中选择 `public:web:oss` 或 `public:web:github-pages`，并在准备阶段确认。两个发布任务也可按名称调用，独立执行发布，不修改版本号。
 
@@ -47,9 +47,9 @@ CI 使用 GitHub 官方 Pages artifact 与部署 action，直接部署 build 作
 
 ## 版本 CI
 
-将 `.github/workflows/deploy-pages.yml.example` 启用为 `.yml`。示例支持 `main`、`master` 的提交与 PR 检查，标签发布要求 `v*` 标签与 `package.json` 版本完全一致。手动运行可选择已推送分支或已有版本标签，以及 `all`、`oss`、`github-pages` 目标。
+将 `.github/workflows/release.yml.example` 启用为 `.yml`。工作流仅在推送 `v*` 版本标签或手动触发时运行：先执行前置检查与版本标签一致性校验（失败则拦截后续全部发布），通过后再构建并发布到 OSS、GitHub Pages、Electron 和 NPM。手动运行可选择已推送分支或已有版本标签，以及 `all`、`oss`、`github-pages` 目标。
 
-`check` 完成后运行 `build`，再分别执行 `publish-oss` 与 `publish-pages`；两个发布作业只依赖 `build`，其中一个失败不会阻止另一个。发布作业复用同一版本的构建产物；两个平台更新并非原子操作，失败后可单独重跑对应作业。
+`check` 完成后运行 `release-web`（以及按需触发 `publish-pages`）、`release-electron`、`release-npm`；网站构建后先同步 OSS 再部署 Pages，互不阻塞，失败后可单独重跑对应作业。扩展项目不需要某项发布目标时，直接从工作流中删除对应作业即可。
 
 ## 离线版本 (PWA)
 

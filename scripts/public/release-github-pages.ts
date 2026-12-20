@@ -37,7 +37,7 @@ async function 发布Pages(): Promise<void> {
     console.log('确认后添加 --yes 触发发布。')
     return
   }
-  execFileSync('gh', ['workflow', 'run', 'deploy-pages.yml', '--ref', 分支引用, '--field', 'target=github-pages'], {
+  execFileSync('gh', ['workflow', 'run', 'release.yml', '--ref', 分支引用, '--field', 'target=github-pages'], {
     cwd: 网站项目根目录,
     stdio: ['ignore', 'pipe', 'pipe'],
     windowsHide: true,

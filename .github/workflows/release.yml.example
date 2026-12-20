@@ -1,0 +1,301 @@
+# 统一发布工作流示例 (仅在版本标签推送或手动触发时运行)
+#
+# 启用前准备：
+# 1. 将本文件复制或重命名为 .github/workflows/release.yml
+# 2. 按当前项目的实际需求裁剪下方发布作业 (不需要的作业可直接整块删除)：
+#    - release-web / publish-pages：发布纯前端网站到阿里云 OSS / GitHub Pages
+#      (需在 .env/.env.publish.web 中启用 ENABLE_OSS 或 ENABLE_GITHUB_PAGES，若均未启用请删除这两个作业)
+#    - release-electron：构建 Windows / macOS Electron 便携包并发布到 GitHub Release
+#    - release-npm：通过 OIDC Trusted Publishing 发布到 NPM
+#      (需移除 package.json 中的 "private": true，确保 repository.url 与仓库大小写一致，并在 npmjs.com 配置 Trusted Publisher，Workflow filename 填 release.yml)
+# 3. 若任一生产/发布环境文件启用了 CONFIG_ENCRYPTION=true，请先运行 `npm run task -- setup:github-config-key`
+#    配置仓库 Secret PROJECT_CONFIG_KEY_FILE
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release 标签名 (例如 v1.0.0，留空则自动根据 package.json 版本生成)'
+        required: false
+        type: string
+      target:
+        description: '发布目标 (all 触发全部发布；oss / github-pages 仅发布对应网站平台)'
+        type: choice
+        options: [all, oss, github-pages]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: 前置检查与版本校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 校验版本标签与 package.json 一致
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          let ref = process.env.GITHUB_REF
+          let pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+          let expected = `refs/tags/v${pkg.version}`
+          if (ref !== expected) {
+            console.error(`发布标签 (${ref}) 必须与 package.json 版本 (${expected}) 一致`)
+            process.exit(1)
+          }
+          NODE
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 运行全部静态检查
+        run: pnpm run check:all
+
+  release-web:
+    name: 发布网站 (OSS / GitHub Pages)
+    needs: check
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-oss
+      cancel-in-progress: false
+    outputs:
+      pages: ${{ steps.config.outputs.pages }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-web-publish
+        with:
+          config-key: ${{ secrets.PROJECT_CONFIG_KEY_FILE }}
+
+      - name: 校验网站发布配置并选择平台
+        id: config
+        env:
+          INPUT_TARGET: ${{ inputs.target }}
+        run: pnpm exec tsx scripts/public/web-ci.ts
+
+      - name: 构建网站发布产物
+        env:
+          INPUT_TARGET: ${{ inputs.target }}
+        run: npm run task -- build:web:publish
+
+      - name: 上传网站到阿里云 OSS
+        if: steps.config.outputs.oss == 'true'
+        run: npm run task -- public:web:oss -- --upload-only --delete --yes
+
+      - name: 上传 GitHub Pages 产物
+        if: steps.config.outputs.pages == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web-publish/github-pages
+
+      - name: 清理项目配置密钥
+        if: always()
+        run: rm -f -- .project-config.key
+
+  publish-pages:
+    name: 部署 GitHub Pages
+    needs: release-web
+    if: needs.release-web.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: publish-pages
+      cancel-in-progress: false
+    steps:
+      - name: 部署已构建的 GitHub Pages 产物
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  release-electron:
+    name: 发布 Electron 便携包
+    needs: check
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' }}
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: 保持检出文件使用仓库换行
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 写入项目配置密钥 (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          PROJECT_CONFIG_KEY_FILE: ${{ secrets.PROJECT_CONFIG_KEY_FILE }}
+        run: |
+          $encrypted = Select-String -Path .env/.env.production.electron -Pattern '^CONFIG_ENCRYPTION\s*=\s*true\s*$' -Quiet
+          if ($encrypted -and -not $env:PROJECT_CONFIG_KEY_FILE) { throw "加密环境文件缺少仓库 Secret PROJECT_CONFIG_KEY_FILE" }
+          if ($env:PROJECT_CONFIG_KEY_FILE) { Set-Content -Path .project-config.key -Value $env:PROJECT_CONFIG_KEY_FILE }
+
+      - name: 写入项目配置密钥 (macOS)
+        if: runner.os != 'Windows'
+        env:
+          PROJECT_CONFIG_KEY_FILE: ${{ secrets.PROJECT_CONFIG_KEY_FILE }}
+        run: |
+          if grep -Eq '^CONFIG_ENCRYPTION[[:space:]]*=[[:space:]]*true[[:space:]]*$' .env/.env.production.electron && [ -z "$PROJECT_CONFIG_KEY_FILE" ]; then
+            echo "加密环境文件缺少仓库 Secret PROJECT_CONFIG_KEY_FILE" && exit 1
+          fi
+          if [ -n "$PROJECT_CONFIG_KEY_FILE" ]; then printf '%s\n' "$PROJECT_CONFIG_KEY_FILE" > .project-config.key; fi
+
+      - name: 安装依赖 (Windows)
+        if: runner.os == 'Windows'
+        run: pnpm install --frozen-lockfile --config.node-linker=isolated --package-import-method=copy
+
+      - name: 安装依赖 (macOS)
+        if: runner.os != 'Windows'
+        run: pnpm install --frozen-lockfile
+
+      - name: 准备 Electron 数据库 (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path db | Out-Null
+          New-Item -ItemType File -Force -Path db/prod-electron.db | Out-Null
+
+      - name: 准备 Electron 数据库 (macOS)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p db
+          touch db/prod-electron.db
+
+      - name: 构建完整便携包
+        run: npm run task -- public:electron -- --zip
+
+      - name: 计算 Release 标签 (Windows)
+        if: runner.os == 'Windows'
+        id: get_tag_win
+        shell: pwsh
+        run: |
+          if ("${{ github.ref }}".StartsWith("refs/tags/")) {
+            $tag = "${{ github.ref_name }}"
+          } elseif ("${{ inputs.tag_name }}" -ne "") {
+            $tag = "${{ inputs.tag_name }}"
+          } else {
+            $ver = (Get-Content package.json | ConvertFrom-Json).version
+            $tag = "v$ver"
+          }
+          Write-Host "Release Tag: $tag"
+          "tag_name=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: 计算 Release 标签 (macOS)
+        if: runner.os != 'Windows'
+        id: get_tag_unix
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            tag="${{ github.ref_name }}"
+          elif [[ -n "${{ inputs.tag_name }}" ]]; then
+            tag="${{ inputs.tag_name }}"
+          else
+            ver=$(node -p "require('./package.json').version")
+            tag="v$ver"
+          fi
+          echo "Release Tag: $tag"
+          echo "tag_name=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: 发布 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.get_tag_win.outputs.tag_name || steps.get_tag_unix.outputs.tag_name }}
+          generate_release_notes: true
+          files: release/electron/*.zip
+
+      - name: 清理项目配置密钥 (Windows)
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: Remove-Item -Force -ErrorAction SilentlyContinue .project-config.key
+
+      - name: 清理项目配置密钥 (macOS)
+        if: always() && runner.os != 'Windows'
+        run: rm -f -- .project-config.key
+
+  release-npm:
+    name: 发布 NPM 包
+    needs: check
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.target == 'all' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # OIDC Trusted Publishing 要求 npm >= 11.5.1 (staged publishing 要求 >= 11.15.0)
+      - name: 升级 npm 到最新版本
+        run: npm install -g npm@latest
+
+      - name: 写入项目配置密钥
+        env:
+          PROJECT_CONFIG_KEY_FILE: ${{ secrets.PROJECT_CONFIG_KEY_FILE }}
+        run: |
+          if grep -Eq '^CONFIG_ENCRYPTION[[:space:]]*=[[:space:]]*true[[:space:]]*$' .env/.env.production.web && [ -z "$PROJECT_CONFIG_KEY_FILE" ]; then
+            echo "加密环境文件缺少仓库 Secret PROJECT_CONFIG_KEY_FILE" && exit 1
+          fi
+          if [ -n "$PROJECT_CONFIG_KEY_FILE" ]; then
+            printf '%s\n' "$PROJECT_CONFIG_KEY_FILE" > .project-config.key
+          fi
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 准备 Web 生产数据库
+        run: |
+          mkdir -p db
+          touch db/prod-web.db
+
+      - name: 构建并发布到 NPM
+        run: npm run task -- public:npm
+
+      - name: 清理项目配置密钥
+        if: always()
+        run: rm -f -- .project-config.key
