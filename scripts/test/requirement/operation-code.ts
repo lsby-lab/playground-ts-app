@@ -1,4 +1,4 @@
-import { z } from 'zod-mcp'
+import { z } from 'zod'
 import { 推算回放超时 } from './operation-timeout'
 
 import { HTTP请求模型 } from '../../../src/test-tools/http-request'

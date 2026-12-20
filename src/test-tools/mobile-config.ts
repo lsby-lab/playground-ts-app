@@ -18,10 +18,7 @@ let 共同模型 = z.object({
   网页来源: z.string().url(),
   标准构建: 构建模型,
   热重载构建: 构建模型,
-  获得OCR程序: z
-    .function()
-    .args()
-    .returns(z.promise(z.string().min(1))),
+  获得OCR程序: z.custom<() => Promise<string>>((v) => typeof v === 'function'),
 })
 export let 移动测试配置模型 = z
   .object({
@@ -34,7 +31,7 @@ export let 移动测试配置模型 = z
         Appium: Appium配置模型,
         网页进程标识们: z.array(z.string().min(1)).min(1),
         摘要路径们: z.array(z.string().min(1)).min(1),
-        启动前: z.function().args(z.string(), z.instanceof(AbortSignal)).returns(z.promise(z.void())).optional(),
+        启动前: z.custom<(设备: string, 信号: AbortSignal) => Promise<void>>((v) => typeof v === 'function').optional(),
       })
       .strict()
       .optional(),

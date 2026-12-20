@@ -1,5 +1,5 @@
 import type { McpServer, ToolAnnotations } from '@modelcontextprotocol/server'
-import { z } from 'zod-mcp'
+import { z } from 'zod'
 
 import type { 提交步骤附件, 测试服务日志内容, 需求测试工具 } from '../../../src/model/test-requirement'
 import { HTTP请求模型 } from '../../../src/test-tools/http-request'

@@ -9,7 +9,7 @@ let 原生JSON中间件 = express.json({})
 
 let 错误响应描述Zod = z.object({ code: z.literal(400), data: z.string() }).strict()
 
-export class 包装版JSON解析插件<目标Zod extends z.AnyZodObject> extends 插件<
+export class 包装版JSON解析插件<目标Zod extends z.ZodObject> extends 插件<
   typeof 错误响应描述Zod,
   z.ZodObject<{ parsedBody: 目标Zod }>
 > {

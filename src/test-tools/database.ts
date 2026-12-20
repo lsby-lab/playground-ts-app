@@ -5,7 +5,9 @@ import { z } from 'zod'
 import { 获得环境变量 } from '../global/env'
 import type { 测试数据库值, 测试数据库写入结果, 测试数据库表结构 } from '../model/test-requirement'
 
-let 查询结果模型 = z.array(z.record(z.union([z.string(), z.number(), z.bigint(), z.instanceof(Uint8Array), z.null()])))
+let 查询结果模型 = z.array(
+  z.record(z.string(), z.union([z.string(), z.number(), z.bigint(), z.instanceof(Uint8Array), z.null()])),
+)
 
 let 表名结果模型 = z.array(z.object({ name: z.string() }))
 let 列结果模型 = z.array(

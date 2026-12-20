@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test'
-import { z } from 'zod-mcp'
+import { z } from 'zod'
 
 import type { 浏览器测试引擎 } from '../../../src/model/browser-test'
 import type { 测试数据库值 } from '../../../src/model/test-requirement'

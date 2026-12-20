@@ -1,7 +1,7 @@
 import type { IncomingMessage } from 'node:http'
 import { request } from 'node:http'
 
-import { z } from 'zod-mcp'
+import { z } from 'zod'
 
 import { 获得环境变量 } from '../global/env'
 import { JSON值模式, type JSON值 } from '../model/data/json-value'

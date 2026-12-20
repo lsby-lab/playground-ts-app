@@ -3,9 +3,7 @@ import { z } from 'zod'
 import { 描述元素, 描述命中元素, 生成定位候选, type 元素描述, type 定位候选, type 落点探测结果 } from './candidates'
 
 /** iOS（Safari WebDriver）会把页面脚本返回对象里值为 undefined 的字段变成 null，Chrome 则直接省略；统一当作没有这个字段。 */
-export function 容忍空值<T extends z.ZodType>(
-  模型: T,
-): z.ZodEffects<z.ZodOptional<T>, z.output<T> | undefined, unknown> {
+export function 容忍空值<T extends z.ZodType>(模型: T): z.ZodPreprocess<z.ZodOptional<T>, unknown> {
   return z.preprocess((值) => (值 === null ? undefined : 值), 模型.optional())
 }
 

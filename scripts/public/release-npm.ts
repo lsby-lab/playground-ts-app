@@ -9,7 +9,7 @@ let __当前文件名 = fileURLToPath(import.meta.url)
 let __当前目录名 = path.dirname(__当前文件名)
 let 项目根目录 = path.resolve(__当前目录名, '../../')
 
-let 包信息模式 = z.object({ scripts: z.record(z.string()).optional() }).passthrough()
+let 包信息模式 = z.object({ scripts: z.record(z.string(), z.string()).optional() }).passthrough()
 
 async function 执行发布(): Promise<void> {
   let packageJsonPath = path.resolve(项目根目录, 'package.json')

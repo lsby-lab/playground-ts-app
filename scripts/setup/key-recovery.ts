@@ -24,7 +24,7 @@ let 密钥文件模式 = z
       密钥.toString('base64url') !== 值.key ||
       crypto.createHash('sha256').update(密钥).digest('hex').slice(0, 16) !== 值.keyId
     ) {
-      上下文.addIssue({ code: z.ZodIssueCode.custom, message: '项目密钥校验失败' })
+      上下文.addIssue({ code: 'custom', message: '项目密钥校验失败' })
     }
   })
 let 密文封装模式 = z

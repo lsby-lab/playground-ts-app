@@ -153,9 +153,9 @@ export class 浏览器请求挂起 {
     if (请求.method() !== 'POST') return false
     let 内容 = 请求.postData()
     if (内容 === null) return false
-    let 解析: z.SafeParseReturnType<unknown, Record<string, unknown>>
+    let 解析: z.ZodSafeParseResult<Record<string, unknown>>
     try {
-      解析 = z.record(z.unknown()).safeParse(JSON.parse(内容))
+      解析 = z.record(z.string(), z.unknown()).safeParse(JSON.parse(内容))
     } catch {
       return false
     }

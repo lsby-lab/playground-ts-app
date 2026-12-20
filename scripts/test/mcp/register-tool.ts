@@ -5,7 +5,7 @@ import type {
   StandardSchemaWithJSON,
   ToolAnnotations,
 } from '@modelcontextprotocol/server'
-import { z } from 'zod-mcp'
+import { z } from 'zod'
 
 import type { 测试建议 } from '../../../src/model/test-requirement'
 import { 计算记录状态 } from '../../../src/model/test-requirement/recording'

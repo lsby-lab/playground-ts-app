@@ -1,4 +1,4 @@
-import { z } from 'zod-mcp'
+import { z } from 'zod'
 
 import type { 安卓目标 } from '../../../src/model/android-test'
 import { 匹配方式模型, 画面观察字段 } from './tool-input'

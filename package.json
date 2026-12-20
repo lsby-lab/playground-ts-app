@@ -46,11 +46,11 @@
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.1",
     "@capacitor/dialog": "^7.0.2",
-    "@lsby/net-core": "^0.14.22",
-    "@lsby/net-core-jwt": "^0.5.4",
-    "@lsby/net-core-kysely": "^0.6.1",
+    "@lsby/net-core": "^0.15.0",
+    "@lsby/net-core-jwt": "^0.6.0",
+    "@lsby/net-core-kysely": "^0.7.0",
     "@lsby/ts-fp-data": "^0.2.7",
-    "@lsby/ts-http-extend": "^0.3.4",
+    "@lsby/ts-http-extend": "^0.3.6",
     "@lsby/ts-kysely": "^0.2.11",
     "@lsby/ts-log": "^0.3.2",
     "@sqlite.org/sqlite-wasm": "3.53.0-build1",
@@ -65,7 +65,7 @@
     "node-schedule": "^2.1.1",
     "node-sqlite3-wasm": "^0.8.52",
     "open": "^11.0.0",
-    "zod": "3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
@@ -124,8 +124,7 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.52.0",
     "util": "^0.12.5",
-    "vitest": "^2.1.9",
-    "zod-mcp": "npm:zod@^4.2.0"
+    "vitest": "^2.1.9"
   },
   "packageManager": "pnpm@9.5.0",
   "pnpm": {
