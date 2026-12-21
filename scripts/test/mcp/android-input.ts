@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import type { 安卓目标 } from '../../../src/model/android-test'
+import type { 安卓目标 } from '../../../src/test-framework/android'
 import { 匹配方式模型, 画面观察字段 } from './tool-input'
 
 export let 安卓仅观察开关模型 = z.strictObject({ ...画面观察字段 })

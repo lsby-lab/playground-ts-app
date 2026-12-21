@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { 创建Appium常驻管理器 } from '../../src/model/ios-test/resident'
+import { 创建Appium常驻管理器 } from '../../src/test-framework/ios/resident'
 import { 读取移动测试配置 } from '../../src/test-tools/mobile-config'
 
 let 配置 = (await 读取移动测试配置(path.resolve(import.meta.dirname, '../..'))).iOS

@@ -18,7 +18,7 @@ async function 验证生命周期(代码: string): Promise<void> {
   await mkdir(输出目录, { recursive: true })
   let 目录 = await mkdtemp(path.join(输出目录, 'browser-lifecycle-'))
   临时目录们.push(目录)
-  let 引擎模块 = pathToFileURL(path.join(项目根目录, 'src/model/browser-test/index.ts')).href
+  let 引擎模块 = pathToFileURL(path.join(项目根目录, 'src/test-framework/browser/index.ts')).href
   let 脚本 = path.join(目录, 'lifecycle.mjs')
   await writeFile(
     脚本,

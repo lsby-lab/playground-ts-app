@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 
 import { z } from 'zod'
 
-import { 需求, 验收点 } from '../../../src/model/test-requirement'
+import { 需求, 验收点 } from '../../../src/test-framework/requirement'
 
 export let 需求描述文件名 = 'index.requirement.ts'
 export let 需求目录路径格式 = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*$/u

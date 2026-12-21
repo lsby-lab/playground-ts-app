@@ -266,7 +266,7 @@ describe('完整导出并通过类型检查', () => {
     ]
     await writeFile(
       path.join(目录, 'index.requirement.ts'),
-      `import { 需求, 验收点 } from '${path.relative(目录, path.join(项目根目录, 'src/model/test-requirement')).replaceAll('\\', '/')}'
+      `import { 需求, 验收点 } from '${path.relative(目录, path.join(项目根目录, 'src/test-framework/requirement')).replaceAll('\\', '/')}'
 
 export let 验收点们 = { 收下: new 验收点({ 名称: '收下', 描述: '点击收下后显示成功。' }) }
 export let 业务需求 = new 需求({ 名称: '收下礼物', 描述: '可以收下礼物。', 验收点们: Object.values(验收点们) })

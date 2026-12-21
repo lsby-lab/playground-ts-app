@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import { 校验查询参数名, 运行锁名 } from '../../../src/web/offline/offline-protocol'
 import { 首次安装并进入应用 } from '../../requirement-support/offline-version/offline-test-app'
 import { 创建临时目录, type 持久浏览器 } from '../../requirement-support/offline-version/offline-test-browser'

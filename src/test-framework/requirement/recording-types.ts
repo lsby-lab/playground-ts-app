@@ -1,4 +1,4 @@
-import type { JSON值 } from '../data/json-value'
+import type { JSON值 } from '../../model/data/json-value'
 import type { 测试建议 } from './model'
 import type { 记录状态 } from './recording-support'
 

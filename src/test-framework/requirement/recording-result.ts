@@ -1,4 +1,4 @@
-import type { JSON值 } from '../data/json-value'
+import type { JSON值 } from '../../model/data/json-value'
 import type { JSON对象 } from './recording-types'
 
 export function 读取操作结果字段(

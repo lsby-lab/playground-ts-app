@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
-import type { 流程说明 } from '../../../src/model/test-requirement'
-import { 计算记录状态 } from '../../../src/model/test-requirement/recording'
+import type { 流程说明 } from '../../../src/test-framework/requirement'
+import { 计算记录状态 } from '../../../src/test-framework/requirement/recording'
 import type { 测试操作记录 } from '../../../src/test-tools/operation-record'
 import { 项目根目录 } from '../../task/model/task-common'
 import { 需求流程文件名格式, 需求目录路径格式 } from '../requirement/requirement-file'

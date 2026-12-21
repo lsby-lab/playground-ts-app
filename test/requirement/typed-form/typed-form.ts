@@ -1,4 +1,4 @@
-import { 流程, 行为, 观察, 需求测试, type 需求测试工具 } from '../../../src/model/test-requirement'
+import { 流程, 行为, 观察, 需求测试, type 需求测试工具 } from '../../../src/test-framework/requirement'
 import { 业务需求, 验收点们 } from './index.requirement'
 
 /**

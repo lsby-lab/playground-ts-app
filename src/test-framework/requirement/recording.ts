@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { JSON值模式, JSON对象模式, type JSON值 } from '../data/json-value'
+import { JSON值模式, JSON对象模式, type JSON值 } from '../../model/data/json-value'
 import { 测试建议模型, type 测试建议 } from './model'
 import { 核对断言期望 } from './recording-assertion-check'
 import { 读取操作结果字段 } from './recording-result'
@@ -37,7 +37,7 @@ import type {
   记录建议,
 } from './recording-types'
 
-export type { JSON值 } from '../data/json-value'
+export type { JSON值 } from '../../model/data/json-value'
 export type { 记录状态 } from './recording-support'
 export type * from './recording-types'
 export { 计算记录状态 }

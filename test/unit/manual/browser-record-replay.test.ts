@@ -11,9 +11,9 @@ import { z } from 'zod'
 import { 启动测试MCP } from '../../../scripts/test/mcp/http'
 import type { MCP测试工具宿主 } from '../../../scripts/test/mcp/tools'
 import { 生成调用代码 } from '../../../scripts/test/requirement/operation-code'
-import { 浏览器测试引擎 } from '../../../src/model/browser-test'
 import { JSON对象模式 } from '../../../src/model/data/json-value'
-import type { 需求测试工具 } from '../../../src/model/test-requirement'
+import { 浏览器测试引擎 } from '../../../src/test-framework/browser'
+import type { 需求测试工具 } from '../../../src/test-framework/requirement'
 import { 测试操作记录, type JSON对象, type 操作调用条目 } from '../../../src/test-tools/operation-record'
 
 vi.mock('../../../src/global/env', () => ({

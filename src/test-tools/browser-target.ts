@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test'
 
-import { 读取歧义建议 } from '../model/web-locate/playwright'
+import { 读取歧义建议 } from '../test-framework/web-locate/playwright'
 
 export class 浏览器目标歧义错误 extends Error {
   public readonly code = 'BROWSER_TARGET_AMBIGUOUS'

@@ -1,4 +1,4 @@
-import type { 需求, 需求测试流程, 验收点 } from '../../../src/model/test-requirement'
+import type { 需求, 需求测试流程, 验收点 } from '../../../src/test-framework/requirement'
 import { 转义Html } from './report-evidence'
 import { 汇总需求状态, 汇总验收点状态, type 流程状态, type 验收状态 } from './report-status'
 import { 匹配标签, type 标签来源, type 标签过滤 } from './tag-filter'

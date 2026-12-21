@@ -1,4 +1,4 @@
-import type { 需求, 验收点 } from '../../../src/model/test-requirement'
+import type { 需求, 验收点 } from '../../../src/test-framework/requirement'
 import type { 需求测试登记 } from './report-directory'
 
 export type 标签过滤 = { 模式: '排除' | '包括'; 标签们: readonly string[] }

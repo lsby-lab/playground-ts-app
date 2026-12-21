@@ -1,7 +1,7 @@
-import type { 安卓启动选项, 安卓测试引擎 } from '../android-test'
-import type { 浏览器测试引擎 } from '../browser-test'
-import type { JSON值 } from '../data/json-value'
-import type { 苹果测试引擎 } from '../ios-test'
+import type { JSON值 } from '../../model/data/json-value'
+import type { 安卓启动选项, 安卓测试引擎 } from '../android'
+import type { 浏览器测试引擎 } from '../browser'
+import type { 苹果测试引擎 } from '../ios'
 
 export type 测试数据库值 = string | number | bigint | Uint8Array | null
 export type 测试数据库写入结果 = { 影响行数: number; 最后插入编号: number | bigint | undefined }

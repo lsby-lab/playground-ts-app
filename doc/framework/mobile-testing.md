@@ -8,7 +8,7 @@ Android 真机通过 ADB，iOS 模拟器通过 Xcode、Appium 和 WebDriverAgent
 
 ```ts
 import path from 'node:path'
-import { 确认OCR文件 } from '../src/model/android-test/ocr'
+import { 确认OCR文件 } from '../src/test-framework/android/ocr'
 import { 移动测试配置模型 } from '../src/test-tools/mobile-config'
 
 let 项目根目录 = path.resolve(import.meta.dirname, '..')

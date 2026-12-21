@@ -1,11 +1,11 @@
-import { 流程说明模型, type 流程说明, type 测试建议 } from '../../../src/model/test-requirement'
+import { 流程说明模型, type 流程说明, type 测试建议 } from '../../../src/test-framework/requirement'
 import type {
   JSON值,
   回放条目,
   导出回放步骤,
   操作断言条目,
   操作调用条目,
-} from '../../../src/model/test-requirement/recording'
+} from '../../../src/test-framework/requirement/recording'
 import { 模板资源相对路径, type 模板资源 } from './enhanced-click-code'
 import { 生成调用代码, 生成重放地址, type 重放地址配置 } from './operation-code'
 
@@ -214,7 +214,7 @@ export function 生成需求测试代码(参数: 导出参数): string {
   if (有断言) 导入们.push("import { deepStrictEqual } from 'node:assert/strict'", '')
   let 行为导入 = 步骤们.some((步骤) => 步骤.类型 === '行为') ? '行为, ' : ''
   导入们.push(
-    `import { 流程, ${行为导入}观察, 需求测试, 验收点, type 需求测试上下文 } from '${参数.源码目录路径}/model/test-requirement'`,
+    `import { 流程, ${行为导入}观察, 需求测试, 验收点, type 需求测试上下文 } from '${参数.源码目录路径}/test-framework/requirement'`,
   )
   if (有断言) {
     导入们.push(

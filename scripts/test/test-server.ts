@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import crossSpawn from 'cross-spawn'
 import { z } from 'zod'
 
-import type { 测试服务日志内容 } from '../../src/model/test-requirement/tools'
+import type { 测试服务日志内容 } from '../../src/test-framework/requirement/tools'
 import type { 测试服务日志位置 } from '../../src/test-tools/runtime'
 import { 测试调试环境 } from '../task/model/task-common'
 import type { 任务配置 } from '../task/model/task-runner'

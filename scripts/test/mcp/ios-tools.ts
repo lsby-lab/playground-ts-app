@@ -1,7 +1,7 @@
 import type { JSONObject } from '@modelcontextprotocol/server'
 
-import type { 苹果测试引擎 } from '../../../src/model/ios-test'
-import type { 需求测试工具 } from '../../../src/model/test-requirement'
+import type { 苹果测试引擎 } from '../../../src/test-framework/ios'
+import type { 需求测试工具 } from '../../../src/test-framework/requirement'
 import { 添加刻度边框 } from '../../../src/test-tools/observation-image'
 import { 识别坐标点击 } from './click-enhance'
 import {

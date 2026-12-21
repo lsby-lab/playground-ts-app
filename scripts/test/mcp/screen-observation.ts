@@ -1,7 +1,7 @@
 import type { JSONObject } from '@modelcontextprotocol/server'
 
-import type { 需求测试工具 } from '../../../src/model/test-requirement'
-import { 比较地址变化 } from '../../../src/model/web-locate/page-url'
+import type { 需求测试工具 } from '../../../src/test-framework/requirement'
+import { 比较地址变化 } from '../../../src/test-framework/web-locate/page-url'
 import { 观察画面, type 画面观察适配器, type 观察截图 } from '../../../src/test-tools/screen-observation'
 import { 操作增强收集器 } from './click-enhance'
 import type { 工具输出 } from './register-tool'

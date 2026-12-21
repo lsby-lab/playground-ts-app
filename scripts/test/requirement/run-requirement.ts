@@ -6,8 +6,8 @@ import { parseArgs } from 'node:util'
 
 import { z } from 'zod'
 
-import type { 浏览器测试模式 } from '../../../src/model/browser-test'
-import { 需求测试, type 需求, type 需求测试流程 } from '../../../src/model/test-requirement'
+import type { 浏览器测试模式 } from '../../../src/test-framework/browser'
+import { 需求测试, type 需求, type 需求测试流程 } from '../../../src/test-framework/requirement'
 import { 读取移动测试配置 } from '../../../src/test-tools/mobile-config'
 import { 独占测试数据库 } from '../database-lock'
 import { 创建测试子进程环境, 检查测试命令环境 } from '../test-environment'

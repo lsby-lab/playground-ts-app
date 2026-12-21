@@ -2,9 +2,9 @@ import { join } from 'node:path'
 
 import { z } from 'zod'
 
-import { 浏览器测试引擎, type 浏览器测试模式 } from '../model/browser-test'
-import { 浏览器步骤取证作用域 } from '../model/browser-test/step-evidence'
-import type { 提交步骤附件, 需求测试附件 } from '../model/test-requirement'
+import { 浏览器测试引擎, type 浏览器测试模式 } from '../test-framework/browser'
+import { 浏览器步骤取证作用域 } from '../test-framework/browser/step-evidence'
+import type { 提交步骤附件, 需求测试附件 } from '../test-framework/requirement'
 import { 压缩步骤截图 } from './evidence-image'
 
 type 会话 = Awaited<ReturnType<typeof 浏览器测试引擎.打开会话>>

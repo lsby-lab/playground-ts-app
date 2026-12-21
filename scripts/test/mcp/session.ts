@@ -5,8 +5,13 @@ import path from 'node:path'
 import crossSpawn from 'cross-spawn'
 import { z } from 'zod'
 
-import type { 苹果网络中转 } from '../../../src/model/ios-test'
-import type { 提交步骤附件, 流程步骤附件, 测试服务日志内容, 需求测试工具 } from '../../../src/model/test-requirement'
+import type { 苹果网络中转 } from '../../../src/test-framework/ios'
+import type {
+  提交步骤附件,
+  流程步骤附件,
+  测试服务日志内容,
+  需求测试工具,
+} from '../../../src/test-framework/requirement'
 import { 是动作未执行错误 } from '../../../src/test-tools/action-phase'
 import { 测试操作记录 } from '../../../src/test-tools/operation-record'
 import { 测试运行工具 } from '../../../src/test-tools/runtime'

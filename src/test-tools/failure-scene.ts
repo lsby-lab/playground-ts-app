@@ -1,4 +1,4 @@
-import type { 流程步骤附件 } from '../model/test-requirement'
+import type { 流程步骤附件 } from '../test-framework/requirement'
 
 /** 同一个错误从内层（操作）一路抛到外层（步骤）时，只在最内层留一次现场。 */
 let 已取证错误们 = new WeakSet<object>()

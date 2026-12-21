@@ -61,7 +61,7 @@ export function 生成需求骨架源码(参数: 需求骨架参数, 源码目�
         `  ${JSON.stringify(键)}: new 验收点({ 名称: ${JSON.stringify(名称)}, 描述: ${JSON.stringify(描述)} }),`,
     )
     .join('\n')
-  return `import { 需求, 验收点 } from '${源码目录路径}/model/test-requirement'
+  return `import { 需求, 验收点 } from '${源码目录路径}/test-framework/requirement'
 
 export let 验收点们 = {
 ${字典}

@@ -9,7 +9,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 
 import { 注册测试工具, type MCP测试工具宿主 } from '../../../scripts/test/mcp/tools'
 import { 生成需求测试代码 } from '../../../scripts/test/requirement/export-operation-record'
-import type { 需求测试工具 } from '../../../src/model/test-requirement'
+import type { 需求测试工具 } from '../../../src/test-framework/requirement'
 import { 需求测试数据库 } from '../../../src/test-tools/database'
 import { 测试操作记录 } from '../../../src/test-tools/operation-record'
 
@@ -290,7 +290,7 @@ describe('录制与导出', () => {
       await writeFile(path.join(输出, 'flow.ts'), 导出(步骤组, 源码路径))
       await writeFile(
         path.join(输出, 'index.requirement.ts'),
-        `import { 需求, 验收点 } from '${源码路径}/model/test-requirement'\nexport let 验收点们 = { 验收: new 验收点({ 名称: '验收', 描述: '验收' }) }\nexport let 业务需求 = new 需求({ 名称: '需求', 描述: '测试', 验收点们: Object.values(验收点们) })\n`,
+        `import { 需求, 验收点 } from '${源码路径}/test-framework/requirement'\nexport let 验收点们 = { 验收: new 验收点({ 名称: '验收', 描述: '验收' }) }\nexport let 业务需求 = new 需求({ 名称: '需求', 描述: '测试', 验收点们: Object.values(验收点们) })\n`,
       )
       await writeFile(
         path.join(输出, 'tsconfig.json'),

@@ -5,7 +5,7 @@ import { z } from 'zod'
 
 import { 获得环境变量 } from '../global/env'
 import { JSON值模式, type JSON值 } from '../model/data/json-value'
-import type { 测试HTTP结果, 测试HTTP请求 } from '../model/test-requirement'
+import type { 测试HTTP结果, 测试HTTP请求 } from '../test-framework/requirement'
 
 let 最大正文大小 = 65_536
 let 测试密码前缀 = '$test-password:'

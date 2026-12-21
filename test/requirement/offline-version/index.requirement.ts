@@ -1,4 +1,4 @@
-import { 需求, 验收点 } from '../../../src/model/test-requirement'
+import { 需求, 验收点 } from '../../../src/test-framework/requirement'
 
 export let 验收点们 = {
   首次安装离线可用: new 验收点({

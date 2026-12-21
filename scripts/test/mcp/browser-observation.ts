@@ -1,6 +1,6 @@
 import type { JSONObject } from '@modelcontextprotocol/server'
 
-import type { 需求测试工具 } from '../../../src/model/test-requirement'
+import type { 需求测试工具 } from '../../../src/test-framework/requirement'
 import { 创建浏览器观察适配器 } from '../../../src/test-tools/browser-observation'
 import type { 工具输出 } from './register-tool'
 import { 执行操作并观察, type 操作上下文 } from './screen-observation'

@@ -1,4 +1,4 @@
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import { 导航到站点根, 提交登录, 重设管理员密码 } from '../../requirement-support/offline-version/offline-test-app'
 import { 构建未开启离线的站点 } from '../../requirement-support/offline-version/offline-test-build'
 import {

@@ -1,4 +1,4 @@
-import { 需求, 验收点 } from '../../../src/model/test-requirement'
+import { 需求, 验收点 } from '../../../src/test-framework/requirement'
 
 export let 验收点们 = {
   管理员可登录并访问用户管理模块: new 验收点({ 名称: '管理员可访问用户列表', 描述: '管理员登录后可以打开用户列表。' }),

@@ -1,4 +1,4 @@
-import { 需求, 验收点 } from '../../../src/model/test-requirement'
+import { 需求, 验收点 } from '../../../src/test-framework/requirement'
 
 export let 验收点们 = {
   模态框尺寸: new 验收点({ 名称: '模态框尺寸', 描述: '模态框可最大化并恢复原尺寸，未指定尺寸时能自适应内容。' }),

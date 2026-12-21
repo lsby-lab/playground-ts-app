@@ -1,4 +1,4 @@
-import type { 浏览器测试引擎 } from '../model/browser-test'
+import type { 浏览器测试引擎 } from '../test-framework/browser'
 import type { 画面观察适配器, 观察截图 } from './screen-observation'
 
 let 截图队列 = new WeakMap<浏览器测试引擎, Promise<void>>()

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { 项目标识 } from '../../../src/app/meta-info'
-import type { 浏览器测试引擎 } from '../../../src/model/browser-test'
+import type { 浏览器测试引擎 } from '../../../src/test-framework/browser'
 import { 登录令牌存储键 } from '../../../src/web/global/manager/api-token-key'
 import { 升级意图存储键, 回退意图存储键, 运行锁名 } from '../../../src/web/offline/offline-protocol'
 

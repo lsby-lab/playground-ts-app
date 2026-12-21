@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { 项目标识 } from '../../../src/app/meta-info'
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import {
   登录并进入首页,
   等待外壳页文字,

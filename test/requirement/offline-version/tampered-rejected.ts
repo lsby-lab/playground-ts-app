@@ -1,4 +1,4 @@
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import { 导航到站点根, 等待外壳页文字 } from '../../requirement-support/offline-version/offline-test-app'
 import {
   构造攻击者重签站点,

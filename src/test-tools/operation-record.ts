@@ -3,7 +3,7 @@ import { cp, lstat, mkdir, open, readdir, readFile, rename, rm, writeFile } from
 import path from 'node:path'
 import { setTimeout as 等待 } from 'node:timers/promises'
 
-import type { 测试建议 } from '../model/test-requirement'
+import type { 测试建议 } from '../test-framework/requirement'
 import {
   测试录制,
   type JSON值,
@@ -14,7 +14,7 @@ import {
   type 操作记录摘要,
   type 操作记录条目,
   type 操作调用结果,
-} from '../model/test-requirement/recording'
+} from '../test-framework/requirement/recording'
 
 export type {
   JSON值,
@@ -28,7 +28,7 @@ export type {
   操作调用结果,
   断言期望来源,
   记录状态,
-} from '../model/test-requirement/recording'
+} from '../test-framework/requirement/recording'
 
 async function 替换记录文件(临时路径: string, 记录路径: string): Promise<void> {
   for (let 间隔 of [25, 75]) {

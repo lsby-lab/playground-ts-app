@@ -26,7 +26,7 @@
 
 ## 需求测试 (Requirement Testing)
 
-- **定位与模型**: 以业务需求和验收点为中心，通过命令、HTTP 或浏览器等方式执行流程，并由代码判定结果。核心领域模型（需求、验收点、状态迁移、行为、观察、步骤附件、选择等）详见 `src/model/test-requirement/README.md`。
+- **定位与模型**: 以业务需求和验收点为中心，通过命令、HTTP 或浏览器等方式执行流程，并由代码判定结果。核心领域模型（需求、验收点、状态迁移、行为、观察、步骤附件、选择等）详见 `src/test-framework/requirement/README.md`。
 - 手写用例和使用 MCP 录制的约定见 [AI 需求测试提示词](requirement-test-ai.md)。
 - **执行边界**:
   - 每次流程尝试都会清空并初始化同一份 Web 测试数据库，再准备业务数据和工具。整条流程通过后才记下其证明的验收点。
@@ -121,7 +121,7 @@ codex mcp add playground-test --url http://127.0.0.1:30006/mcp
 
 坐标点击在动作前穿透 Shadow DOM 识别可点击元素，依次验证 aria-label、短文字、稳定 id/data 属性和祖先组合，唯一命中才采用。导出时改为按元素点击；没有定位且画面有足够纹理时，裁出落点附近约 64×64 的图片模板，复制到需求目录 `assets/<流程文件名>-<操作编号>.png`，用 `等待图片后点击` 回放。模板只在原坐标 ±120 单位内搜索，匹配至少 0.85 且领先次高分 0.05，超时明确报错；纯色区域沿用坐标，并自动记录改善元素标签的建议。
 
-每个界面动作前后读取地址，变化时自动导出 `等待地址`。规范化保留 pathname 和 hash 路由，忽略 origin、查询串及 UUID/长随机编号，规则见 `src/model/web-locate/page-url.ts`。浏览器等待以 `/` 或 `#` 开头的地址时使用同一规则，其余写法继续交给 Playwright。图片观察不会导出成固定或稳定等待。
+每个界面动作前后读取地址，变化时自动导出 `等待地址`。规范化保留 pathname 和 hash 路由，忽略 origin、查询串及 UUID/长随机编号，规则见 `src/test-framework/web-locate/page-url.ts`。浏览器等待以 `/` 或 `#` 开头的地址时使用同一规则，其余写法继续交给 Playwright。图片观察不会导出成固定或稳定等待。
 
 浏览器缺失时，开发套件与启动错误会提示运行 `pnpm exec playwright install chromium`，使用项目安装的 Playwright 版本。
 

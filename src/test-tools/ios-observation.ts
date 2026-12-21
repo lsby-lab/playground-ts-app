@@ -1,4 +1,4 @@
-import type { 苹果测试引擎 } from '../model/ios-test'
+import type { 苹果测试引擎 } from '../test-framework/ios'
 import type { 画面观察适配器, 观察截图 } from './screen-observation'
 
 export function 创建苹果观察适配器(引擎: 苹果测试引擎): 画面观察适配器 {

@@ -2,7 +2,7 @@ import { deepStrictEqual } from 'node:assert/strict'
 import { z } from 'zod'
 
 import { 获得环境变量 } from '../../../src/global/env/env'
-import { 流程, 行为, 观察, 需求测试, 验收点, type 需求测试上下文 } from '../../../src/model/test-requirement'
+import { 流程, 行为, 观察, 需求测试, 验收点, type 需求测试上下文 } from '../../../src/test-framework/requirement'
 import { 读取操作结果字段 } from '../../../src/test-tools/operation-assertion'
 import type { JSON对象 } from '../../../src/test-tools/operation-record'
 import { 整理数据库查询结果 } from '../../../src/test-tools/operation-values'
