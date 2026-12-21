@@ -159,7 +159,8 @@
     - 仅凭文件名 (如命名为 `model.ts`) 不能定义其实质；归属完全取决于是否引入了副作用与基础设施依赖。
   - `src/model/` (纯粹领域层): 存放与具体入口、运行目标和基础设施解耦的核心领域模型。
     - 包含领域数据结构、Zod Schema、值对象、业务错误、业务不变量、状态转换、命令执行、差异比对与确定性领域计算。
-    - 严格禁止依赖任何外部基础设施 (包括 HTTP/WS 协议、`@lsby/net-core` 插件、Kysely/数据库类型、环境变量、第三方 SDK、文件系统等)。
+    - 严格禁止依赖任何外部基础设施 (包括 HTTP/WS 协议、`@lsby/net-core` 插件、Kysely/数据库类型、环境变量、第三方 SDK、文件系统等)。由 ESLint 对 `src/model/**` 的导入限制保证。
+  - `src/test-framework/` (测试框架引擎): 需求测试、集成测试、浏览器、Android、iOS 与网页元素定位等测试基础设施，可依赖 Node、Playwright 与子进程；`src/test-tools/` 是把引擎接给 MCP 与测试运行器的适配层。两者可依赖 `src/model/`，反之禁止；Web 前端禁止引用两者。
 
 - **依赖单向流动规则**:
   - 依赖关系单向向下: `接口 (src/interface/)` / `任务 (src/job/)` -> `业务编排 (src/interface-logic/)` -> `领域模型 (src/model/)`。
