@@ -1,0 +1,35 @@
+diff --git a/package.json b/package.json
+index 5ba776c0d5bdf1487da2f26af302a1ab7e1e40ce..ca9dd3dbc6e89f3129344b3127b4b000c0dd617e 100644
+--- a/package.json
++++ b/package.json
+@@ -10,11 +10,7 @@
+   "llmsFull": "https://zod.dev/llms-full.txt",
+   "mcpServer": "https://mcp.inkeep.com/zod/mcp",
+   "funding": "https://github.com/sponsors/colinhacks",
+-  "sideEffects": [
+-    "./compile.js",
+-    "./compile.cjs",
+-    "./src/compile.ts"
+-  ],
++  "sideEffects": true,
+   "files": [
+     "src",
+     "**/*.js",
+@@ -34,7 +30,7 @@
+   ],
+   "main": "./index.cjs",
+   "types": "./index.d.cts",
+-  "module": "./index.js",
++  "module": "./index.cjs",
+   "zshy": {
+     "exports": {
+       "./package.json": "./package.json",
+@@ -60,7 +56,7 @@
+     ".": {
+       "@zod/source": "./src/index.ts",
+       "types": "./index.d.cts",
+-      "import": "./index.js",
++      "import": "./index.cjs",
+       "require": "./index.cjs"
+     },
+     "./mini": {
