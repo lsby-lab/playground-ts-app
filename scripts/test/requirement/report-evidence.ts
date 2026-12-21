@@ -1,4 +1,4 @@
-import type { 流程建议, 流程步骤附件, 运行步骤描述 } from '../../../src/model/test-requirement'
+import type { 流程建议, 流程步骤附件, 运行步骤描述 } from '../../../src/test-framework/requirement'
 
 export function 转义Html(值: string): string {
   return 值

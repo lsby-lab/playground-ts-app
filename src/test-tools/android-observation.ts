@@ -1,4 +1,4 @@
-import type { 安卓测试引擎 } from '../model/android-test'
+import type { 安卓测试引擎 } from '../test-framework/android'
 import type { 画面观察适配器, 观察截图 } from './screen-observation'
 
 export function 创建安卓观察适配器(引擎: 安卓测试引擎): 画面观察适配器 {

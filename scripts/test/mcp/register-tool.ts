@@ -7,8 +7,8 @@ import type {
 } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
-import type { 测试建议 } from '../../../src/model/test-requirement'
-import { 计算记录状态 } from '../../../src/model/test-requirement/recording'
+import type { 测试建议 } from '../../../src/test-framework/requirement'
+import { 计算记录状态 } from '../../../src/test-framework/requirement/recording'
 import { 是动作未执行错误, 运行于动作阶段记录 } from '../../../src/test-tools/action-phase'
 import type { 录制增强, 操作调用结果, 测试操作记录 } from '../../../src/test-tools/operation-record'
 import { 运行于工具调用 } from '../../../src/test-tools/tool-call-context'

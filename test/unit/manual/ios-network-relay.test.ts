@@ -2,8 +2,8 @@ import { createRequire } from 'node:module'
 import net from 'node:net'
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { 苹果网络中转 } from '../../../src/model/ios-test/network-relay'
-import { 是苹果测试包请求, 苹果原生请求特征, 苹果测试包标记 } from '../../../src/model/ios-test/test-marker'
+import { 苹果网络中转 } from '../../../src/test-framework/ios/network-relay'
+import { 是苹果测试包请求, 苹果原生请求特征, 苹果测试包标记 } from '../../../src/test-framework/ios/test-marker'
 
 let 清理们: (() => Promise<void>)[] = []
 afterEach(async () => {

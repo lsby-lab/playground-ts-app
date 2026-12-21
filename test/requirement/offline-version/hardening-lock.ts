@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import {
   提交登录,
   登录并进入首页,

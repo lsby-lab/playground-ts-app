@@ -45,7 +45,7 @@
    - 此时**只写需求与验收点定义，不写任何具体测试步骤**。固定导出 `验收点们` 和 `业务需求`，例如：
 
 ```ts
-import { 需求, 验收点 } from '../../../src/model/test-requirement'
+import { 需求, 验收点 } from '../../../src/test-framework/requirement'
 
 export let 验收点们 = {
   重名被拒绝: new 验收点({ 名称: '重名被拒绝', 描述: '重名提交会显示已存在提示，且不会新增账号。' }),

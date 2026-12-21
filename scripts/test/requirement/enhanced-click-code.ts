@@ -1,4 +1,4 @@
-import { 规范地址 } from '../../../src/model/web-locate/page-url'
+import { 规范地址 } from '../../../src/test-framework/web-locate/page-url'
 import type { 操作调用条目 } from '../../../src/test-tools/operation-record'
 
 import { 推算回放超时 } from './operation-timeout'

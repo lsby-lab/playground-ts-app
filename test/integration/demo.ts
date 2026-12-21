@@ -8,7 +8,7 @@ import { init } from '../../src/init/init'
 import 是否登录接口 from '../../src/interface/project/is-login/index'
 import 登录接口 from '../../src/interface/project/login/index'
 import 注册接口 from '../../src/interface/project/register/index'
-import { 集成测试 } from '../../src/model/test-integration'
+import { 集成测试 } from '../../src/test-framework/integration'
 import type { 已审阅的any } from '../../src/tools/types'
 
 /**

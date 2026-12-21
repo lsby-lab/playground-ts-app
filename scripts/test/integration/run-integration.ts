@@ -6,7 +6,7 @@ import { StringDecoder } from 'node:string_decoder'
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
 
-import { 集成测试 } from '../../../src/model/test-integration'
+import { 集成测试 } from '../../../src/test-framework/integration'
 
 /** 集成测试结果只是一次实例运行返回的数据，不具有独立行为。 */
 type 集成测试结果 = {

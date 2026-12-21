@@ -1,7 +1,7 @@
 import type { JSONObject } from '@modelcontextprotocol/server'
 
-import type { 测试建议 } from '../../../src/model/test-requirement'
-import type { 落点探测结果 } from '../../../src/model/web-locate/candidates'
+import type { 测试建议 } from '../../../src/test-framework/requirement'
+import type { 落点探测结果 } from '../../../src/test-framework/web-locate/candidates'
 import type { 观察截图 } from '../../../src/test-tools/screen-observation'
 import { 裁剪点击模板 } from '../../../src/test-tools/template-match'
 import type { 录制增强输出 } from './register-tool'

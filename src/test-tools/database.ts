@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { z } from 'zod'
 
 import { 获得环境变量 } from '../global/env'
-import type { 测试数据库值, 测试数据库写入结果, 测试数据库表结构 } from '../model/test-requirement'
+import type { 测试数据库值, 测试数据库写入结果, 测试数据库表结构 } from '../test-framework/requirement'
 
 let 查询结果模型 = z.array(
   z.record(z.string(), z.union([z.string(), z.number(), z.bigint(), z.instanceof(Uint8Array), z.null()])),

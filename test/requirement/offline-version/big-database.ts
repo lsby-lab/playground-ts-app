@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { 项目标识 } from '../../../src/app/meta-info'
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import {
   进入当前版本,
   重设管理员密码,

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { JSON值模式, JSON对象模式 } from '../data/json-value'
+import { JSON值模式, JSON对象模式 } from '../../model/data/json-value'
 import { 测试建议模型 } from './model'
 
 let 编号模型 = z.number().int().positive().safe()

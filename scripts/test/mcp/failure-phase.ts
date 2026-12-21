@@ -1,4 +1,4 @@
-import type { 失败阶段 } from '../../../src/model/test-requirement/recording'
+import type { 失败阶段 } from '../../../src/test-framework/requirement/recording'
 
 /** 失败时收集到的线索：错误本身是否明确说明动作没执行，以及引擎是否标记过动作已执行。 */
 export type 失败线索 = { 明确未执行: boolean; 动作已执行: boolean }

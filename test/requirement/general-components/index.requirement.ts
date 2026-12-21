@@ -1,4 +1,4 @@
-import { 需求, 验收点 } from '../../../src/model/test-requirement'
+import { 需求, 验收点 } from '../../../src/test-framework/requirement'
 
 export let 验收点们 = {
   页面反馈: new 验收点({ 名称: '页面反馈', 描述: '页面提示可以关闭，完成状态和空状态可见。' }),

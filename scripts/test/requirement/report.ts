@@ -2,14 +2,14 @@ import { mkdirSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import type { 浏览器测试模式 } from '../../../src/model/browser-test'
+import type { 浏览器测试模式 } from '../../../src/test-framework/browser'
 import {
   行为,
   type 流程运行错误,
   type 需求测试结果,
   type 需求测试附件,
   type 验收点,
-} from '../../../src/model/test-requirement'
+} from '../../../src/test-framework/requirement'
 import { 交互脚本, 样式 } from './report-assets'
 import {
   生成导航目录Html,

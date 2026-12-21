@@ -1,5 +1,5 @@
 import { deepStrictEqual } from 'node:assert/strict'
-import { 行为, 观察, type 提交步骤附件, type 需求测试上下文 } from '../../../src/model/test-requirement'
+import { 行为, 观察, type 提交步骤附件, type 需求测试上下文 } from '../../../src/test-framework/requirement'
 import type { 静态站点服务 } from './offline-test-server'
 
 // 离线版本流程的公共部分: 流程状态必须带着静态站点服务, 任何步骤失败都先关掉服务再抛出 (需求测试框架没有流程失败时的清理回调)

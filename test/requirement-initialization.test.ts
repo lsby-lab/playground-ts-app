@@ -8,7 +8,7 @@ import {
   验收点,
   type 需求测试流程,
   type 需求测试运行参数,
-} from '../src/model/test-requirement'
+} from '../src/test-framework/requirement'
 
 let 验收 = new 验收点({ 名称: '验证', 描述: '验证状态' })
 let 业务需求 = new 需求({ 名称: '需求', 描述: '测试', 验收点们: [验收] })
@@ -58,7 +58,7 @@ function 创建参数(): 需求测试运行参数 {
       后端日志: { 读取: () => ({ 标准输出: '', 错误输出: '' }) },
     },
     执行步骤: async <结果>(
-      提交: import('../src/model/test-requirement').提交步骤附件,
+      提交: import('../src/test-framework/requirement').提交步骤附件,
       _记录错误: (错误: unknown) => void,
       执行: () => Promise<结果>,
     ): Promise<结果> => {

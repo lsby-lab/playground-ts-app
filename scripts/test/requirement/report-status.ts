@@ -1,4 +1,4 @@
-import type { 需求测试结果 } from '../../../src/model/test-requirement'
+import type { 需求测试结果 } from '../../../src/test-framework/requirement'
 
 export type 流程状态 = 需求测试结果['状态'] | '未执行' | '已排除'
 export type 验收状态 = '已证明' | '部分通过' | '证明失败' | '未实现' | '未执行' | '已排除'

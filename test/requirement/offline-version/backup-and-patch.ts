@@ -1,6 +1,6 @@
 import { 项目标识 } from '../../../src/app/meta-info'
 import { 补丁文件模式, type 补丁载荷 } from '../../../src/model/offline-version/offline-maintenance'
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import { 解析备份 } from '../../../src/web/offline/offline-backup'
 import {
   登录并读取错误,

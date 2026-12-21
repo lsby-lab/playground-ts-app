@@ -6,11 +6,11 @@ import path from 'node:path'
 import { inspect, parseArgs } from 'node:util'
 import { z } from 'zod'
 
-import { 检查浏览器已安装 } from '../../src/model/browser-test/browser-install'
+import { 检查浏览器已安装 } from '../../src/test-framework/browser/browser-install'
 import { 读取移动测试配置 } from '../../src/test-tools/mobile-config'
 import { 测试操作记录 } from '../../src/test-tools/operation-record'
 
-import { 苹果网络中转, 计算苹果中转端口 } from '../../src/model/ios-test/network-relay'
+import { 苹果网络中转, 计算苹果中转端口 } from '../../src/test-framework/ios/network-relay'
 import { 项目根目录 } from '../task/model/task-common'
 import { 开发任务表 } from '../task/taskfile/taskfile-dev'
 import { 独占测试数据库 } from './database-lock'

@@ -1,4 +1,4 @@
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import { 创建临时目录, 复制目录 } from '../../requirement-support/offline-version/offline-test-browser'
 import { 组装站点 } from '../../requirement-support/offline-version/offline-test-build'
 import { 准备种子们, type 种子们 } from '../../requirement-support/offline-version/offline-test-crash'

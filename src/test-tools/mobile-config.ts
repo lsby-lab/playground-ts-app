@@ -3,7 +3,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { z } from 'zod'
 
-import { Appium配置模型 } from '../model/ios-test/appium-dir'
+import { Appium配置模型 } from '../test-framework/ios/appium-dir'
 
 let 构建模型 = z
   .object({

@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { 流程, 需求测试, 验收点 } from '../../../src/model/test-requirement'
+import { 流程, 需求测试, 验收点 } from '../../../src/test-framework/requirement'
 import {
   导航到站点根,
   登录并进入首页,

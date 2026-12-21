@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util'
 
-import type { JSON值 } from '../data/json-value'
+import type { JSON值 } from '../../model/data/json-value'
 import { 读取操作结果字段 } from './recording-result'
 import type { 操作断言条目, 操作记录条目 } from './recording-types'
 

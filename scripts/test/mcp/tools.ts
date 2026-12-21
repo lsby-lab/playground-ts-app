@@ -1,7 +1,7 @@
 import type { McpServer, ToolAnnotations } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 
-import type { 提交步骤附件, 测试服务日志内容, 需求测试工具 } from '../../../src/model/test-requirement'
+import type { 提交步骤附件, 测试服务日志内容, 需求测试工具 } from '../../../src/test-framework/requirement'
 import { HTTP请求模型 } from '../../../src/test-tools/http-request'
 import { 添加刻度边框 } from '../../../src/test-tools/observation-image'
 import type { 测试操作记录 } from '../../../src/test-tools/operation-record'

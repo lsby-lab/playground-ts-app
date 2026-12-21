@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 
-import type { 浏览器测试模式 } from '../model/browser-test'
-import type { 苹果网络中转 } from '../model/ios-test'
+import type { 浏览器测试模式 } from '../test-framework/browser'
+import type { 苹果网络中转 } from '../test-framework/ios'
 import type {
   可等待结果,
   提交步骤附件,
@@ -12,7 +12,7 @@ import type {
   测试服务日志内容,
   需求测试工具,
   需求测试附件,
-} from '../model/test-requirement'
+} from '../test-framework/requirement'
 import { 需求测试安卓设备 } from './android'
 import { 需求测试浏览器组 } from './browsers'
 import { 需求测试数据库 } from './database'

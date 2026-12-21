@@ -1,4 +1,4 @@
-import type { 测试数据库值, 测试数据库写入结果 } from '../model/test-requirement'
+import type { 测试数据库值, 测试数据库写入结果 } from '../test-framework/requirement'
 
 type 数据库结果值 = string | number | null | { type: 'bigint' | 'blob'; value: string }
 

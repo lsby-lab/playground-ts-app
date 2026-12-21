@@ -1,4 +1,4 @@
-// 前端开发服务器代理的分流规则，和 src/model/ios-test/test-marker.ts 保持一致（单元测试校验）。
+// 前端开发服务器代理的分流规则，和 src/test-framework/ios/test-marker.ts 保持一致（单元测试校验）。
 let 苹果测试包标记 = 'MobileTestIos'
 let 苹果原生请求特征 = /\bCFNetwork\/[\d.]+ Darwin\/[\d.]+/u
 

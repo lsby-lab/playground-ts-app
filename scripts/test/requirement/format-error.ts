@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { inspect, stripVTControlCharacters } from 'node:util'
 import { z } from 'zod'
 
-import type { 流程运行错误 } from '../../../src/model/test-requirement'
+import type { 流程运行错误 } from '../../../src/test-framework/requirement'
 
 let 错误Schema = z.object({
   message: z.string().optional(),

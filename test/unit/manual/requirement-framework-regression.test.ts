@@ -18,7 +18,7 @@ import { 保存补测汇总, 获得失败流程名称们 } from '../../../script
 import { 需求测试运行器 } from '../../../scripts/test/requirement/run-requirement'
 import { 检查需求源码版本 } from '../../../scripts/test/requirement/source-version'
 import { 创建测试子进程环境, 检查测试命令环境 } from '../../../scripts/test/test-environment'
-import type { 导出回放步骤, 操作调用条目 } from '../../../src/model/test-requirement/recording'
+import type { 导出回放步骤, 操作调用条目 } from '../../../src/test-framework/requirement/recording'
 
 vi.mock('../../../src/global/env', () => ({
   获得环境变量: (): never => {
@@ -310,7 +310,7 @@ describe('补测选项连接实际运行器', () => {
     let 根目录 = await 新目录()
     let 目录 = path.join(根目录, 'test/requirement/example')
     await mkdir(目录, { recursive: true })
-    let 模型路径 = path.join(项目根目录, 'src/model/test-requirement/index.ts').replaceAll('\\', '/')
+    let 模型路径 = path.join(项目根目录, 'src/test-framework/requirement/index.ts').replaceAll('\\', '/')
     await writeFile(
       path.join(目录, 'index.requirement.ts'),
       `import { 需求, 验收点 } from ${JSON.stringify(模型路径)};
@@ -414,7 +414,7 @@ describe('长流程导出保持完整步骤与资源位置', () => {
     let 相对源码 = path.relative(入口目录, path.join(项目根目录, 'src')).replaceAll('\\', '/')
     await writeFile(
       path.join(入口目录, 'index.requirement.ts'),
-      `import { 需求, 验收点 } from '${相对源码}/model/test-requirement';
+      `import { 需求, 验收点 } from '${相对源码}/test-framework/requirement';
 export let 验收点们 = { 完成: new 验收点({ 名称: '完成', 描述: '显示完成' }) };
 export let 业务需求 = new 需求({ 名称: '示例', 描述: '示例', 验收点们: Object.values(验收点们) });`,
     )

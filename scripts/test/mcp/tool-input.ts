@@ -1,8 +1,8 @@
 import type { Locator } from '@playwright/test'
 import { z } from 'zod'
 
-import type { 浏览器测试引擎 } from '../../../src/model/browser-test'
-import type { 测试数据库值 } from '../../../src/model/test-requirement'
+import type { 浏览器测试引擎 } from '../../../src/test-framework/browser'
+import type { 测试数据库值 } from '../../../src/test-framework/requirement'
 
 export let 浏览器环境模型 = z.object({
   width: z.number().int().min(240).max(3840),
