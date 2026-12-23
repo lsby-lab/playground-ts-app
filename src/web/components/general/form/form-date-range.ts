@@ -64,17 +64,17 @@ export class 日期范围输入框 extends 表单组件基类<日期范围事件
     })
   }
 
-  public 获得值(): 日期范围值 {
+  public override 获得值(): 日期范围值 {
     return [this.开始输入?.value ?? this.配置.值?.[0] ?? '', this.结束输入?.value ?? this.配置.值?.[1] ?? '']
   }
 
-  public 设置值(值: 日期范围值): void {
+  public override 设置值(值: 日期范围值): void {
     this.配置.值 = [...值]
     if (this.开始输入 !== undefined) this.开始输入.value = 值[0]
     if (this.结束输入 !== undefined) this.结束输入.value = 值[1]
   }
 
-  public 设置禁用(值: boolean): void {
+  public override 设置禁用(值: boolean): void {
     this.配置.禁用 = 值
     for (let 输入 of [this.开始输入, this.结束输入]) {
       if (输入 === undefined) continue
@@ -83,21 +83,21 @@ export class 日期范围输入框 extends 表单组件基类<日期范围事件
     }
   }
 
-  public 获得禁用(): boolean {
+  public override 获得禁用(): boolean {
     return this.配置.禁用 ?? false
   }
 
-  public 聚焦(): void {
+  public override 聚焦(): void {
     this.开始输入?.focus()
   }
 
-  public 设置可访问名称(名称: string): void {
+  public override 设置可访问名称(名称: string): void {
     this.配置.可访问名称 = 名称
     this.开始输入?.setAttribute('aria-label', `${名称}开始`)
     this.结束输入?.setAttribute('aria-label', `${名称}结束`)
   }
 
-  public 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
+  public override 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
     同步表单控件校验状态(
       [this.开始输入, this.结束输入].filter((输入): 输入 is HTMLInputElement => 输入 !== undefined),
       错误,

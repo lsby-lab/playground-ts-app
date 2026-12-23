@@ -37,7 +37,7 @@ export class 用户设置组件 extends 组件基类<设置事件, 监听设置�
     super()
   }
 
-  protected async 当加载时(): Promise<void> {
+  protected override async 当加载时(): Promise<void> {
     // 获取用户信息
     let 结果 = await API管理器.请求postJson('/api/user/get-user-info', {}, { 信号: this.渲染信号 })
     if (结果.status !== 'success') {

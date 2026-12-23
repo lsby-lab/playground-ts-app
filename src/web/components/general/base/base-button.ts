@@ -201,37 +201,37 @@ export abstract class 按钮基类 extends 组件基类<按钮事件, 监听按�
 }
 
 export class 普通按钮 extends 按钮基类 {
-  protected 获得颜色(): { 背景: string; 文字: string; 边框: string } {
+  protected override 获得颜色(): { 背景: string; 文字: string; 边框: string } {
     return { 背景: 'var(--按钮背景)', 文字: 'var(--按钮文字)', 边框: 'var(--边框颜色)' }
   }
 }
 
 export class 主要按钮 extends 按钮基类 {
-  protected 获得颜色(): { 背景: string; 文字: string; 边框: string } {
+  protected override 获得颜色(): { 背景: string; 文字: string; 边框: string } {
     return { 背景: 'var(--主色调)', 文字: 'var(--主色调文字)', 边框: 'var(--主色调)' }
   }
 }
 
 export class 危险按钮 extends 按钮基类 {
-  protected 获得颜色(): { 背景: string; 文字: string; 边框: string } {
+  protected override 获得颜色(): { 背景: string; 文字: string; 边框: string } {
     return { 背景: 'var(--错误颜色)', 文字: 'var(--错误文字)', 边框: 'var(--错误颜色)' }
   }
 }
 
 export class 成功按钮 extends 按钮基类 {
-  protected 获得颜色(): { 背景: string; 文字: string; 边框: string } {
+  protected override 获得颜色(): { 背景: string; 文字: string; 边框: string } {
     return { 背景: 'var(--成功颜色)', 文字: 'var(--成功文字)', 边框: 'var(--成功颜色)' }
   }
 }
 
 export class 警告按钮 extends 按钮基类 {
-  protected 获得颜色(): { 背景: string; 文字: string; 边框: string } {
+  protected override 获得颜色(): { 背景: string; 文字: string; 边框: string } {
     return { 背景: 'var(--警告颜色)', 文字: 'var(--警告文字)', 边框: 'var(--警告颜色)' }
   }
 }
 
 export class 文本按钮 extends 按钮基类 {
-  protected 获得颜色(): { 背景: string; 文字: string; 边框: string } {
+  protected override 获得颜色(): { 背景: string; 文字: string; 边框: string } {
     return { 背景: 'transparent', 文字: 'var(--主色调)', 边框: 'transparent' }
   }
 }

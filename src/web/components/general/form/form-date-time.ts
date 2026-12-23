@@ -61,16 +61,16 @@ abstract class 日期时间输入框基类 extends 表单组件基类<日期时�
     this.shadow.append(输入)
   }
 
-  public 获得值(): string {
+  public override 获得值(): string {
     return this.输入元素?.value ?? this.配置.值 ?? ''
   }
 
-  public 设置值(值: string): void {
+  public override 设置值(值: string): void {
     this.配置.值 = 值
     if (this.输入元素 !== undefined) this.输入元素.value = 值
   }
 
-  public 设置禁用(值: boolean): void {
+  public override 设置禁用(值: boolean): void {
     this.配置.禁用 = 值
     if (this.输入元素 !== undefined) {
       this.输入元素.disabled = 值
@@ -78,20 +78,20 @@ abstract class 日期时间输入框基类 extends 表单组件基类<日期时�
     }
   }
 
-  public 获得禁用(): boolean {
+  public override 获得禁用(): boolean {
     return this.配置.禁用 ?? false
   }
 
-  public 聚焦(): void {
+  public override 聚焦(): void {
     this.输入元素?.focus()
   }
 
-  public 设置可访问名称(名称: string): void {
+  public override 设置可访问名称(名称: string): void {
     this.配置.可访问名称 = 名称
     this.输入元素?.setAttribute('aria-label', 名称)
   }
 
-  public 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
+  public override 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
     if (this.输入元素 !== undefined) 同步表单控件校验状态([this.输入元素], 错误, 描述文本列表)
   }
 

@@ -26,17 +26,17 @@ export abstract class 即时任务抽象类<输出类型> {
   }): 即时任务抽象类<输出类型> {
     let 任务配置 = 配置
     return new (class extends 即时任务抽象类<输出类型> {
-      public 获得任务名称(): string {
+      public override 获得任务名称(): string {
         return 任务配置.任务名称
       }
-      public 获得即时任务优先级(): 即时任务优先级 {
+      public override 获得即时任务优先级(): 即时任务优先级 {
         return 任务配置.即时任务优先级 ?? 2
       }
-      public 获得最大重试次数(): number {
+      public override 获得最大重试次数(): number {
         return 任务配置.最大重试次数 ?? 0
       }
 
-      public async 任务逻辑(上下文: 即时任务上下文): Promise<输出类型> {
+      public override async 任务逻辑(上下文: 即时任务上下文): Promise<输出类型> {
         return await 任务配置.任务逻辑(上下文)
       }
 

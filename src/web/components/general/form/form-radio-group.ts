@@ -35,7 +35,7 @@ export class 单选框组<值类型 extends string = string> extends 表单组�
     this.配置 = 配置
   }
 
-  protected async 当加载时(): Promise<void> {
+  protected override async 当加载时(): Promise<void> {
     this.单选框元素们 = []
     应用宿主样式(this.获得宿主样式(), this.配置.宿主样式)
 
@@ -116,18 +116,18 @@ export class 单选框组<值类型 extends string = string> extends 表单组�
     this.容器元素 = 容器
   }
 
-  public 设置值(值: 值类型): void {
+  public override 设置值(值: 值类型): void {
     this.配置.值 = 值
     for (let 单选框 of this.单选框元素们) {
       单选框.checked = 单选框.value === 值
     }
   }
 
-  public 获得值(): 值类型 {
+  public override 获得值(): 值类型 {
     return (this.单选框元素们.find((单选框) => 单选框.checked)?.value ?? this.配置.值 ?? '') as 值类型
   }
 
-  public 设置禁用(值: boolean): void {
+  public override 设置禁用(值: boolean): void {
     this.配置.禁用 = 值
     for (let 单选框 of this.单选框元素们) {
       单选框.disabled = 值
@@ -136,19 +136,19 @@ export class 单选框组<值类型 extends string = string> extends 表单组�
     }
   }
 
-  public 获得禁用(): boolean {
+  public override 获得禁用(): boolean {
     return this.配置.禁用 ?? false
   }
-  public 聚焦(): void {
+  public override 聚焦(): void {
     let 选中项 = this.单选框元素们.find((单选框): boolean => 单选框.checked)
     let 目标 = 选中项 ?? this.单选框元素们[0]
     目标?.focus()
   }
-  public 设置可访问名称(名称: string): void {
+  public override 设置可访问名称(名称: string): void {
     this.配置.可访问名称 = 名称
     this.容器元素?.setAttribute('aria-label', 名称)
   }
-  public 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
+  public override 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
     同步表单控件校验状态(this.单选框元素们, 错误, 描述文本列表)
   }
 }

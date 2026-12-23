@@ -109,11 +109,11 @@ export class 组合框 extends 表单组件基类<组合框事件, {}, string> {
     })
   }
 
-  public 获得值(): string {
+  public override 获得值(): string {
     return this.配置.值 ?? ''
   }
 
-  public 设置值(值: string): void {
+  public override 设置值(值: string): void {
     this.配置.值 = 值
     this.同步显示文本()
   }
@@ -125,7 +125,7 @@ export class 组合框 extends 表单组件基类<组合框事件, {}, string> {
     this.同步显示文本()
   }
 
-  public 设置禁用(值: boolean): void {
+  public override 设置禁用(值: boolean): void {
     this.配置.禁用 = 值
     if (this.输入元素 !== undefined) {
       this.输入元素.disabled = 值
@@ -134,21 +134,21 @@ export class 组合框 extends 表单组件基类<组合框事件, {}, string> {
     if (值 === true) this.安全执行(async (): Promise<void> => await this.关闭面板())
   }
 
-  public 获得禁用(): boolean {
+  public override 获得禁用(): boolean {
     return this.配置.禁用 ?? false
   }
 
-  public 聚焦(): void {
+  public override 聚焦(): void {
     this.输入元素?.focus()
   }
 
-  public 设置可访问名称(名称: string): void {
+  public override 设置可访问名称(名称: string): void {
     this.配置.可访问名称 = 名称
     this.输入元素?.setAttribute('aria-label', 名称)
     this.面板元素?.setAttribute('aria-label', `${名称}选项`)
   }
 
-  public 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
+  public override 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
     if (this.输入元素 !== undefined) 同步表单控件校验状态([this.输入元素], 错误, 描述文本列表)
   }
 

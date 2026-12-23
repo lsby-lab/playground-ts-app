@@ -90,17 +90,17 @@ abstract class 输入框基类<值类型 extends string | number | null> extends
     return 获得表单控件基础样式({ 禁用, 光标: 'text' })
   }
 
-  public 设置值(值: 值类型): void {
+  public override 设置值(值: 值类型): void {
     this.配置.值 = 值
     if (this.输入框元素 !== undefined) this.输入框元素.value = 值 === null ? '' : String(值)
   }
 
-  public 获得值(): 值类型 {
+  public override 获得值(): 值类型 {
     if (this.输入框元素 !== undefined) return this.从输入元素读取值(this.输入框元素)
     return this.获得空值时配置值()
   }
 
-  public 设置禁用(值: boolean): void {
+  public override 设置禁用(值: boolean): void {
     this.配置.禁用 = 值
     if (this.输入框元素 !== undefined) {
       this.输入框元素.disabled = 值
@@ -108,7 +108,7 @@ abstract class 输入框基类<值类型 extends string | number | null> extends
     }
   }
 
-  public 获得禁用(): boolean {
+  public override 获得禁用(): boolean {
     return this.配置.禁用 ?? false
   }
 
@@ -121,7 +121,7 @@ abstract class 输入框基类<值类型 extends string | number | null> extends
     return this.配置.只读 ?? false
   }
 
-  public 聚焦(): void {
+  public override 聚焦(): void {
     this.输入框元素?.focus()
   }
 
@@ -134,12 +134,12 @@ abstract class 输入框基类<值类型 extends string | number | null> extends
     if (this.输入框元素 !== undefined) this.输入框元素.placeholder = 占位符
   }
 
-  public 设置可访问名称(名称: string): void {
+  public override 设置可访问名称(名称: string): void {
     this.配置.可访问名称 = 名称
     this.输入框元素?.setAttribute('aria-label', 名称)
   }
 
-  public 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
+  public override 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
     if (this.输入框元素 !== undefined) 同步表单控件校验状态([this.输入框元素], 错误, 描述文本列表)
   }
 
@@ -155,11 +155,11 @@ export class 普通输入框 extends 输入框基类<string> {
     super(配置)
   }
 
-  protected 从输入元素读取值(元素: HTMLInputElement): string {
+  protected override 从输入元素读取值(元素: HTMLInputElement): string {
     return 元素.value
   }
 
-  protected 获得空值时配置值(): string {
+  protected override 获得空值时配置值(): string {
     return this.配置.值 ?? ''
   }
 }
@@ -175,12 +175,12 @@ export class 数字输入框 extends 输入框基类<number | null> {
     super({ ...配置, 类型: 'number' })
   }
 
-  protected 从输入元素读取值(元素: HTMLInputElement): number | null {
+  protected override 从输入元素读取值(元素: HTMLInputElement): number | null {
     if (元素.value === '' || Number.isNaN(元素.valueAsNumber) === true) return null
     return 元素.valueAsNumber
   }
 
-  protected 获得空值时配置值(): number | null {
+  protected override 获得空值时配置值(): number | null {
     return this.配置.值 ?? null
   }
 }

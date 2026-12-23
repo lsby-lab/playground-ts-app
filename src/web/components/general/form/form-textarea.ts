@@ -168,11 +168,11 @@ export class 自动伸缩文本框 extends 表单组件基类<事件类型, 监�
     }
   }
 
-  public 获得值(): string {
+  public override 获得值(): string {
     return this.文本框元素?.value ?? this.配置.值 ?? ''
   }
 
-  public 设置值(值: string): void {
+  public override 设置值(值: string): void {
     this.配置.值 = 值
     if (this.文本框元素 !== undefined) {
       this.文本框元素.value = 值
@@ -189,7 +189,7 @@ export class 自动伸缩文本框 extends 表单组件基类<事件类型, 监�
     }
   }
 
-  public 设置禁用(禁用: boolean): void {
+  public override 设置禁用(禁用: boolean): void {
     this.配置.禁用 = 禁用
     if (this.文本框元素 !== undefined) {
       this.文本框元素.disabled = 禁用
@@ -199,20 +199,20 @@ export class 自动伸缩文本框 extends 表单组件基类<事件类型, 监�
     }
   }
 
-  public 获得禁用(): boolean {
+  public override 获得禁用(): boolean {
     return this.配置.禁用 ?? false
   }
 
-  public 设置可访问名称(名称: string): void {
+  public override 设置可访问名称(名称: string): void {
     this.配置.可访问名称 = 名称
     this.文本框元素?.setAttribute('aria-label', 名称)
   }
 
-  public 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
+  public override 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
     if (this.文本框元素 !== undefined) 同步表单控件校验状态([this.文本框元素], 错误, 描述文本列表)
   }
 
-  public 聚焦(): void {
+  public override 聚焦(): void {
     this.文本框元素?.focus()
   }
 }

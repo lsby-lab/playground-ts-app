@@ -45,7 +45,7 @@ export class 多选下拉框 extends 组件基类<多选下拉框事件, 监听�
     this.选项列表 = [...(配置.选项列表 ?? [])]
   }
 
-  protected async 当加载时(): Promise<void> {
+  protected override async 当加载时(): Promise<void> {
     应用宿主样式(this.获得宿主样式(), this.配置.宿主样式)
 
     let 占位符文字 = this.配置.占位符 ?? '-- 点击选择 --'

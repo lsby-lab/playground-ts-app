@@ -27,7 +27,7 @@ export class 复选框组 extends 表单组件基类<复选框组事件, 监听�
     this.配置 = 配置
   }
 
-  protected async 当加载时(): Promise<void> {
+  protected override async 当加载时(): Promise<void> {
     this.复选框元素们 = []
     应用宿主样式(this.获得宿主样式(), this.配置.宿主样式)
 
@@ -103,7 +103,7 @@ export class 复选框组 extends 表单组件基类<复选框组事件, 监听�
    * 实现表单元素接口: 获得值
    * @returns 选中值列表
    */
-  public 获得值(): string[] {
+  public override 获得值(): string[] {
     return this.获得选中值列表()
   }
 
@@ -111,13 +111,13 @@ export class 复选框组 extends 表单组件基类<复选框组事件, 监听�
    * 实现表单元素接口: 设置值
    * @param 值 要设置的值列表
    */
-  public 设置值(值: string[]): void {
+  public override 设置值(值: string[]): void {
     if (Array.isArray(值)) {
       this.设置选中值列表(值)
     }
   }
 
-  public 设置禁用(值: boolean): void {
+  public override 设置禁用(值: boolean): void {
     this.配置.禁用 = 值
     for (let 复选框 of this.复选框元素们) {
       复选框.disabled = 值
@@ -126,17 +126,17 @@ export class 复选框组 extends 表单组件基类<复选框组事件, 监听�
     }
   }
 
-  public 获得禁用(): boolean {
+  public override 获得禁用(): boolean {
     return this.配置.禁用 ?? false
   }
-  public 聚焦(): void {
+  public override 聚焦(): void {
     this.复选框元素们[0]?.focus()
   }
-  public 设置可访问名称(名称: string): void {
+  public override 设置可访问名称(名称: string): void {
     this.配置.可访问名称 = 名称
     this.容器元素?.setAttribute('aria-label', 名称)
   }
-  public 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
+  public override 设置校验状态(错误: string | null, 描述文本列表: string[]): void {
     同步表单控件校验状态(this.复选框元素们, 错误, 描述文本列表)
   }
 }
