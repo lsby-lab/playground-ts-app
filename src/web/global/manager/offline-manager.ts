@@ -9,6 +9,7 @@ import {
   版本列表模式,
   版本列表签名文件名,
   版本号,
+  版本号模式,
 } from '../../../model/offline-version/offline-version'
 import { 请求启动器 } from '../../offline/offline-channel'
 import { 读取签名公钥列表 } from '../../offline/offline-config'
@@ -66,6 +67,33 @@ export type 存储占用 = { 已用字节: number; 配额字节: number; 已持�
 let 存储 = new 离线存储(项目标识)
 let 已报告启动成功 = false
 let 运行锁协调已启动 = false
+let 本页自动更新检查已执行 = false
+let 更新确认弹窗进行中 = false
+let 忽略更新版本存储键 = `${项目标识}-offline-dismissed-update-version`
+let 最新更新检查结果缓存: 更新检查结果 | undefined = undefined
+let 进行中的检查更新: Promise<更新检查结果 | undefined> | undefined = undefined
+let 更新检查监听集合 = new Set<(结果: 更新检查结果 | undefined) => void>()
+
+function 清除已忽略更新版本(): void {
+  try {
+    window.localStorage.removeItem(忽略更新版本存储键)
+  } catch {
+    // 忽略存储异常
+  }
+}
+
+function 设置最新更新检查结果(结果: 更新检查结果): 更新检查结果 {
+  let 冻结结果 = Object.freeze({ ...结果 })
+  最新更新检查结果缓存 = 冻结结果
+  for (let 监听 of [...更新检查监听集合]) {
+    try {
+      监听({ ...冻结结果 })
+    } catch (错误) {
+      console.error('更新检查结果监听回调执行失败', 错误)
+    }
+  }
+  return { ...冻结结果 }
+}
 
 type 开发模拟模块 = typeof import('../../offline/offline-dev-mock')
 let 开发模拟缓存: Promise<开发模拟模块 | undefined> | undefined
@@ -173,28 +201,123 @@ export let 离线管理器 = {
     }
   },
 
-  /** 拉取并验签 versions.json, 只用于提示, 不下载 */
-  async 检查更新(): Promise<更新检查结果 | undefined> {
-    if (获得启动器() === undefined) {
-      let 模拟 = await 获取开发模拟器()
-      if (模拟 !== undefined && 模拟.是开发模拟已启用() === true) return 模拟.模拟检查更新()
+  /** 读取用户已点击取消自动提示的版本号 */
+  读取已忽略更新版本(): 版本号 | undefined {
+    try {
+      let 原始 = window.localStorage.getItem(忽略更新版本存储键)
+      if (原始 === null) return undefined
+      let 解析 = 版本号模式.safeParse(原始)
+      if (解析.success === false) return undefined
+      return 解析.data
+    } catch {
       return undefined
     }
-    let 根 = (await navigator.serviceWorker.ready).scope
-    let 版本列表 = await 拉取已签名JSON(
-      `${根}${版本列表文件名}`,
-      `${根}${版本列表签名文件名}`,
-      读取签名公钥列表(),
-      版本列表模式,
-    )
-    let 已登记版本 = await 读取已登记版本()
-    let 最高 = 已登记版本[已登记版本.length - 1]
-    let 指针 = await 存储.读当前指针()
-    // 防降级: 必须高于当前使用的版本, 且不低于本地已登记的最高版本.
-    // 升级失败后可能留着已下载的新版本, 所以不能只和最高版本比较, 否则永远不会再提示升级
-    if (最高 !== undefined && 指针 !== undefined && 检查可升级(版本列表.latest, 指针.version, 已登记版本) === undefined)
-      return { 有新版本: true, 最新版本: 版本列表.latest, 本地最高版本: 最高 }
-    return { 有新版本: false, 最新版本: 版本列表.latest }
+  },
+
+  /** 记录用户已取消某个版本的自动更新弹窗, 后续不再对该版本自动弹窗 */
+  忽略更新提示(版本: 版本号): void {
+    try {
+      window.localStorage.setItem(忽略更新版本存储键, 版本)
+    } catch {
+      // 忽略存储异常, 不影响主流程
+    }
+  },
+
+  /** 读取最近一次更新检查的缓存结果 */
+  获得最新更新检查结果(): 更新检查结果 | undefined {
+    return 最新更新检查结果缓存
+  },
+
+  /** 监听更新检查结果变化 (注册时会立即用当前缓存回调一次), 返回取消监听函数 */
+  监听更新检查结果(处理: (结果: 更新检查结果 | undefined) => void): () => void {
+    更新检查监听集合.add(处理)
+    try {
+      处理(最新更新检查结果缓存)
+    } catch (错误) {
+      console.error('更新检查结果初始回调执行失败', 错误)
+    }
+    return (): void => {
+      更新检查监听集合.delete(处理)
+    }
+  },
+
+  /** 拉取并验签 versions.json, 只用于提示, 不下载 (并发调用共享同一次请求) */
+  async 检查更新(): Promise<更新检查结果 | undefined> {
+    if (进行中的检查更新 !== undefined) return await 进行中的检查更新
+    let 任务 = (async (): Promise<更新检查结果 | undefined> => {
+      if (获得启动器() === undefined) {
+        let 模拟 = await 获取开发模拟器()
+        if (模拟 !== undefined && 模拟.是开发模拟已启用() === true) return 设置最新更新检查结果(模拟.模拟检查更新())
+        return undefined
+      }
+      let 根 = (await navigator.serviceWorker.ready).scope
+      let 版本列表 = await 拉取已签名JSON(
+        `${根}${版本列表文件名}`,
+        `${根}${版本列表签名文件名}`,
+        读取签名公钥列表(),
+        版本列表模式,
+      )
+      let 已登记版本 = await 读取已登记版本()
+      let 最高 = 已登记版本[已登记版本.length - 1]
+      let 指针 = await 存储.读当前指针()
+      let 已忽略 = 离线管理器.读取已忽略更新版本()
+      if (指针 !== undefined && 已忽略 !== undefined && 比较版本号(指针.version, 已忽略) >= 0) {
+        清除已忽略更新版本()
+      }
+      // 防降级: 必须高于当前使用的版本, 且不低于本地已登记的最高版本.
+      // 升级失败后可能留着已下载的新版本, 所以不能只和最高版本比较, 否则永远不会再提示升级
+      if (
+        最高 !== undefined &&
+        指针 !== undefined &&
+        检查可升级(版本列表.latest, 指针.version, 已登记版本) === undefined
+      )
+        return 设置最新更新检查结果({ 有新版本: true, 最新版本: 版本列表.latest, 本地最高版本: 最高 })
+      return 设置最新更新检查结果({ 有新版本: false, 最新版本: 版本列表.latest })
+    })()
+    进行中的检查更新 = 任务
+    try {
+      return await 任务
+    } finally {
+      if (进行中的检查更新 === 任务) 进行中的检查更新 = undefined
+    }
+  },
+
+  /** 弹出确认更新对话框并执行升级 (自动与手动入口共用互斥锁, 防止重复弹窗或并发跳转) */
+  async 确认并升级(目标版本: 版本号): Promise<void> {
+    if (更新确认弹窗进行中 === true) return
+    更新确认弹窗进行中 = true
+    try {
+      let { 显示确认对话框 } = await import('./dialog-manager')
+      let 确认 = await 显示确认对话框(`发现新版本 ${目标版本}，是否立即更新？`)
+      if (确认 === true) {
+        await 离线管理器.升级({ 空数据库: false, 期望版本: 目标版本 })
+        return
+      }
+      离线管理器.忽略更新提示(目标版本)
+    } catch (错误) {
+      let { 错误提示 } = await import('./toast-manager')
+      错误提示(`发起升级失败：${错误 instanceof Error ? 错误.message : String(错误)}`)
+    } finally {
+      更新确认弹窗进行中 = false
+    }
+  },
+
+  /**
+   * 页面启动后在后台静默检查更新: 若发现未被用户取消忽略的新版本则弹窗询问是否升级;
+   * 断网, 校验模式或未启用离线时静默跳过, 每个页面生命周期内最多执行一次
+   */
+  async 自动检查更新并提示(): Promise<void> {
+    if (本页自动更新检查已执行 === true || 更新确认弹窗进行中 === true || 读取校验日志id() !== undefined) return
+    本页自动更新检查已执行 = true
+    let 检查结果: 更新检查结果 | undefined
+    try {
+      检查结果 = await 离线管理器.检查更新()
+    } catch {
+      return
+    }
+    if (检查结果 === undefined || 检查结果.有新版本 === false) return
+    if (离线管理器.读取已忽略更新版本() === 检查结果.最新版本) return
+    await 离线管理器.确认并升级(检查结果.最新版本)
   },
 
   async 查询存储占用(): Promise<存储占用 | undefined> {
@@ -219,7 +342,7 @@ export let 离线管理器 = {
    * 空数据库为 true 时新版本用空数据库启动, 旧版本和旧数据原样保留 (用于数据与新版本不兼容的情况).
    * 业务应先让用户确认. 没有新版本时抛出错误
    */
-  async 升级(选项: { 空数据库: boolean }): Promise<void> {
+  async 升级(选项: { 空数据库: boolean; 期望版本?: 版本号 }): Promise<void> {
     if (获得启动器() === undefined) {
       let 模拟 = await 获取开发模拟器()
       if (模拟 !== undefined && 模拟.是开发模拟已启用() === true) {
@@ -230,6 +353,10 @@ export let 离线管理器 = {
     let 检查结果 = await 离线管理器.检查更新()
     if (检查结果 === undefined) throw new Error('当前页面未被离线启动器控制, 无法升级')
     if (检查结果.有新版本 === false) throw new Error('没有可升级的新版本')
+    if (选项.期望版本 !== undefined && 检查结果.最新版本 !== 选项.期望版本) {
+      throw new Error(`服务器最新版本已变更为 ${检查结果.最新版本}，请重新确认升级`)
+    }
+    清除已忽略更新版本()
     let 作用域 = (await navigator.serviceWorker.ready).scope
     let 返回路径 = 提取升级返回路径(作用域)
     // 升级页只接受这里写入的一次性意图, 别人构造的链接不能直接触发升级
