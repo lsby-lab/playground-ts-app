@@ -211,6 +211,7 @@
 - **初始化与监听**:
   - 仓库的初始化由 `scripts/setup/preinstall.mjs` 和 `scripts/setup/postinstall.mjs` 提供向导支持 (也可通过 `npm run setup:all` 手动重新触发)
   - 在初始化过程中, 会顺次分配本地端口 (`init-ports.ts`), 选择环境文件加密模式并协助执行项目重命名 (`rename-project.ts`)
+  - **禁止手动修改项目名称**: 需要修改项目名、作者名或包名时, 必须使用专门的重命名脚本 (`npm run task -- setup:rename`, 对应 `scripts/setup/rename-project.ts`), 严禁手动编辑 `package.json`、环境变量或构建配置中的项目名称, 以免遗漏联动字段或破坏派生标识
   - `preinstall` 脚本执行时各种第三方包还没下载完毕, 因此只能使用 Node.js 的内置模块
   - 整个初始化流程必须保证幂等
   - 初始化流程中不能向控制台泄漏敏感 Secret
