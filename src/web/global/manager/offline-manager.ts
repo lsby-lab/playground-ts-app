@@ -42,6 +42,8 @@ import { 离线存储 } from '../../offline/offline-store'
 import { 持有版本操作锁, 版本操作被占用提示 } from '../../offline/offline-version-op'
 import { 导出独立运行程序, 探测默认平台, 独立平台列表, type 独立程序平台 } from '../../offline/shell/standalone-export'
 import { API管理器 } from './api-manager'
+import { 显示确认对话框 } from './dialog-manager'
+import { 错误提示 } from './toast-manager'
 
 export type { 离线事件表 } from '../../offline/offline-events'
 export { 探测默认平台, 独立平台列表 }
@@ -287,7 +289,6 @@ export let 离线管理器 = {
     if (更新确认弹窗进行中 === true) return
     更新确认弹窗进行中 = true
     try {
-      let { 显示确认对话框 } = await import('./dialog-manager')
       let 确认 = await 显示确认对话框(`发现新版本 ${目标版本}，是否立即更新？`)
       if (确认 === true) {
         await 离线管理器.升级({ 空数据库: false, 期望版本: 目标版本 })
@@ -295,7 +296,6 @@ export let 离线管理器 = {
       }
       离线管理器.忽略更新提示(目标版本)
     } catch (错误) {
-      let { 错误提示 } = await import('./toast-manager')
       错误提示(`发起升级失败：${错误 instanceof Error ? 错误.message : String(错误)}`)
     } finally {
       更新确认弹窗进行中 = false
