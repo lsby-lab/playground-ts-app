@@ -38,18 +38,17 @@ export async function init(): Promise<void> {
 
     let 初始用户id = randomUUID()
 
-    // 检查管理员是否存在
-    let 用户存在判定 = await 全局资源
-      .获得数据库()
-      .获得句柄()
-      .selectFrom('user')
-      .select('id')
-      .where('name', '=', 获得环境变量().DEFAULT_SYSTEM_USER)
-      .executeTakeFirst()
+    // 管理员与系统配置必须在同一事务内写入, 避免中途失败留下半初始化状态
+    let 已创建管理员 = await 全局资源.获得数据库().执行事务(async (trx): Promise<boolean> => {
+      // 检查管理员是否存在
+      let 用户存在判定 = await trx
+        .selectFrom('user')
+        .select('id')
+        .where('name', '=', 获得环境变量().DEFAULT_SYSTEM_USER)
+        .executeTakeFirst()
 
-    if (用户存在判定 === undefined) {
-      await log.debug('创建管理员用户...')
-      await 全局资源.获得数据库().执行事务(async (trx) => {
+      if (用户存在判定 === undefined) {
+        await log.debug('创建管理员用户...')
         await trx
           .insertInto('user')
           .values({
@@ -60,26 +59,26 @@ export async function init(): Promise<void> {
           })
           .execute()
         await trx.insertInto('user_config').values({ id: randomUUID(), user_id: 初始用户id, theme: '系统' }).execute()
-      })
-    }
+      }
 
-    // 写入/更新系统配置
-    await 全局资源.获得数据库().获得句柄().deleteFrom('system_config').execute()
-    await 全局资源
-      .获得数据库()
-      .获得句柄()
-      .insertInto('system_config')
-      .values({
-        id: 系统配置ID,
-        is_initialized: 1,
-        enable_register: 0,
-        enable_get_interface_type: 0,
-        version: version,
-        jwt_secret: jwt密钥,
-      })
-      .execute()
+      // 写入/更新系统配置
+      await trx.deleteFrom('system_config').execute()
+      await trx
+        .insertInto('system_config')
+        .values({
+          id: 系统配置ID,
+          is_initialized: 1,
+          enable_register: 0,
+          enable_get_interface_type: 0,
+          version: version,
+          jwt_secret: jwt密钥,
+        })
+        .execute()
 
-    if (密码是生成的) {
+      return 用户存在判定 === undefined
+    })
+
+    if (密码是生成的 === true && 已创建管理员 === true) {
       console.log('\n' + '='.repeat(50))
       console.log('🚀 系统初始化完成！')
       console.log(`管理员账号: ${获得环境变量().DEFAULT_SYSTEM_USER}`)
