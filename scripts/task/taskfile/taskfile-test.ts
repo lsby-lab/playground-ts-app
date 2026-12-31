@@ -48,4 +48,11 @@ export let 测试任务表 = 定义任务({
     运行: 命令('tsx', 'scripts/test/requirement/run-requirement.ts'),
     传递参数: true,
   },
+  'test:requirement:local-llm': {
+    说明: '使用本地 OpenAI 兼容模型连接测试 MCP 运行需求测试',
+    环境文件: 测试环境文件,
+    环境变量: 测试调试环境,
+    运行: 命令('tsx', 'scripts/test/requirement/local-llm-runner.ts'),
+    传递参数: true,
+  },
 })

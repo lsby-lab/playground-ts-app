@@ -134,3 +134,13 @@ node --import tsx scripts/test/dev-suite.ts --stop <stopId>
 ```
 
 开发套件和回放共用 Web 测试库。等套件退出后再运行 `npm run test:requirement`。
+
+### 使用本地模型直接运行
+
+不依赖外部客户端时，可直接通过内置的本地模型运行器连接支持 OpenAI Chat Completions 与视觉输入的本地推理服务（如 LM Studio）：
+
+```sh
+npm run task -- test:requirement:local-llm -- --model <模型ID> --prompt "<测试任务>"
+```
+
+运行器会自动拉起并停止测试开发套件（或通过 `--mcp-url` 复用已启动实例），将测试 MCP 返回的 WebP 截图转为 PNG 以兼容本地视觉后端，按目标平台过滤工具，并在长流程中自动裁剪历史截图与按需压缩早期对话。传入 `--help` 可查看全部选项。
