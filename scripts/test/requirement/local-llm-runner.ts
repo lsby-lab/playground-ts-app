@@ -269,7 +269,7 @@ async function 停止测试开发套件(stopId: string): Promise<void> {
     let 子进程 = spawn(
       process.execPath,
       ['--import', 'tsx', path.join(项目根目录, 'scripts/test/dev-suite.ts'), '--stop', stopId],
-      { cwd: 项目根目录, stdio: 'inherit', env: process.env },
+      { cwd: 项目根目录, stdio: ['ignore', 'inherit', 'inherit'], env: process.env },
     )
     子进程.on('error', reject)
     子进程.on('exit', (退出码) => {

@@ -46,7 +46,7 @@
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.1",
     "@capacitor/dialog": "^7.0.2",
-    "@lsby/net-core": "^0.15.0",
+    "@lsby/net-core": "^0.15.1",
     "@lsby/net-core-jwt": "^0.6.0",
     "@lsby/net-core-kysely": "^0.7.0",
     "@lsby/ts-fp-data": "^0.2.7",
